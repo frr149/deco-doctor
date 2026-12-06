@@ -10,7 +10,7 @@ from collections.abc import Callable
 
 from ..model import Finding, Snapshot
 from ..policy import Policy
-from . import firmware, internet, mesh, parental, signal, wifi
+from . import firmware, internet, mesh, optimize, parental, signal, wifi
 
 Check = Callable[[Snapshot, Policy], list[Finding]]
 
@@ -20,6 +20,7 @@ CHECKS: tuple[Check, ...] = (
     signal.run,
     parental.run,
     firmware.run,
+    optimize.run,
     wifi.run,
 )
 

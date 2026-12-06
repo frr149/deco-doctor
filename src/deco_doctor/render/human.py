@@ -24,6 +24,17 @@ def _backhaul_glyph(node: Node) -> str:
     return "─" if node.backhaul == "wired" else "≈"
 
 
+def _signal_label(level: int) -> tuple[str, str, str]:
+    """(bars, quality word, color) for a 0-3 bar signal level."""
+    filled = max(0, min(level, 3))
+    bars = "▰" * filled + "▱" * (3 - filled)
+    if level <= 1:
+        return bars, "weak", "red"
+    if level == 2:
+        return bars, "fair", "yellow"
+    return bars, "good", "green"
+
+
 def _link_text(node: Node) -> tuple[str, str]:
     """Return (link description, color) for a node's backhaul to its parent."""
     if node.role == "master":
@@ -31,9 +42,9 @@ def _link_text(node: Node) -> tuple[str, str]:
     if node.backhaul == "wired":
         return "wired", "green"
     if node.signal_5g is None:
-        return "wifi", "cyan"
-    color = "red" if node.signal_5g <= 1 else "yellow" if node.signal_5g == 2 else "green"
-    return f"wifi 5G {node.signal_5g}/3", color
+        return "wifi (signal n/a)", "cyan"
+    bars, word, color = _signal_label(node.signal_5g)
+    return f"wifi 5G {bars} {node.signal_5g}/3 {word}", color
 
 
 def _node_label(node: Node) -> Text:
