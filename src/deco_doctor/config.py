@@ -67,3 +67,9 @@ def default_policy_path() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME")
     root = Path(base) if base else Path.home() / ".config"
     return root / "deco-doctor" / "policy.toml"
+
+
+def default_db_path() -> Path:
+    base = os.environ.get("XDG_STATE_HOME")
+    root = Path(base) if base else Path.home() / ".local" / "state"
+    return root / "deco-doctor" / "history.db"

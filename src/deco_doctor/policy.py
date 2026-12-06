@@ -28,6 +28,8 @@ class Policy:
     max_hops: int = 1
     # If True, an enabled guest network is reported as a finding.
     expect_guest_disabled: bool = True
+    # A known, named device absent for at least this many days is reported.
+    absent_after_days: int = 14
 
     @staticmethod
     def default() -> Policy:
@@ -51,12 +53,16 @@ class Policy:
         owner = raw.get("unmanaged_owner_id", base.unmanaged_owner_id)
         max_hops = raw.get("max_hops", base.max_hops)
         guest = raw.get("expect_guest_disabled", base.expect_guest_disabled)
+        absent = raw.get("absent_after_days", base.absent_after_days)
         return Policy(
             unmanaged_allowlist=allowlist,
             unmanaged_owner_id=str(owner),
             max_hops=max_hops if isinstance(max_hops, int) else base.max_hops,
             expect_guest_disabled=(
                 guest if isinstance(guest, bool) else base.expect_guest_disabled
+            ),
+            absent_after_days=(
+                absent if isinstance(absent, int) else base.absent_after_days
             ),
         )
 

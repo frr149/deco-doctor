@@ -24,9 +24,13 @@ CHECKS: tuple[Check, ...] = (
 )
 
 
+def sort_findings(findings: list[Finding]) -> list[Finding]:
+    """Most-serious first, then stable by check and title."""
+    return sorted(findings, key=lambda f: (f.severity.rank, f.check, f.title))
+
+
 def run_all(snapshot: Snapshot, policy: Policy) -> list[Finding]:
     findings: list[Finding] = []
     for check in CHECKS:
         findings.extend(check(snapshot, policy))
-    findings.sort(key=lambda f: (f.severity.rank, f.check, f.title))
-    return findings
+    return sort_findings(findings)

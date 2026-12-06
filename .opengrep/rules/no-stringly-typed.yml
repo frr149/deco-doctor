@@ -1,0 +1,23 @@
+rules:
+  - id: no-stringly-typed-column
+    message: >
+      Finite domains (status, role, state, kind, type, category, severity, mode,
+      level, direction) must be a typed Enum, not a bare string column. Global
+      user rule: no VARCHAR/TEXT for finite sets — use an ENUM. In SQLAlchemy map
+      the column as Mapped[SomeEnum] with sqlalchemy.Enum, not Mapped[str].
+    languages: [python]
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: "$NAME: Mapped[str] = $RHS"
+          - pattern: "$NAME: Mapped[str]"
+          - pattern: $NAME = mapped_column(String, ...)
+          - pattern: $NAME = mapped_column(String)
+          - pattern: $NAME = Column(String, ...)
+          - pattern: $NAME = Column(String)
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: ^(status|role|state|kind|type|category|severity|mode|level|direction)$
+    paths:
+      exclude:
+        - "tests/**"

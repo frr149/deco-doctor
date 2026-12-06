@@ -1,0 +1,18 @@
+rules:
+  - id: no-raw-sql
+    message: >
+      Raw SQL is forbidden. Use the ORM (SQLAlchemy). Global user rule: no SQL as
+      loose strings in the code. DDL for constraints is emitted from ORM metadata,
+      not hand-written SQL.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: $CONN.execute("...")
+      - pattern: $CONN.execute(f"...")
+      - pattern: $CONN.executescript("...")
+      - pattern: $CONN.executemany("...", ...)
+      - pattern: sqlalchemy.text("...")
+      - pattern: text("...")
+    paths:
+      exclude:
+        - "tests/**"

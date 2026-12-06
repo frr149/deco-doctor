@@ -17,9 +17,11 @@ import typer
 from rich.console import Console
 
 from . import __version__
-from .checks import run_all
+from .checks import run_all, sort_findings
 from .collect import RawCapture, fetch_raw, parse_snapshot
-from .config import PasswordError, Settings, default_policy_path
+from .config import PasswordError, Settings, default_db_path, default_policy_path
+from .history import History, detect, utcnow
+from .model import Finding, Snapshot
 from .policy import Policy
 from .render import agent as agent_view
 from .render import human as human_view
@@ -65,6 +67,13 @@ def check(
     policy_path: Annotated[
         Path | None, typer.Option("--policy", help="Path to policy.toml.")
     ] = None,
+    history: Annotated[
+        bool,
+        typer.Option(
+            "--history/--no-history",
+            help="Track devices/nodes across runs (new/absent/moved).",
+        ),
+    ] = True,
     _v: Annotated[
         bool,
         typer.Option("--version", callback=_version, is_eager=True, help="Show version."),
@@ -85,6 +94,11 @@ def check(
     snapshot = parse_snapshot(raw)
     findings = run_all(snapshot, policy)
 
+    # History compares across runs. Skipped for offline captures so fixtures stay
+    # deterministic, and when the user opts out.
+    if history and capture is None:
+        findings = _with_history(snapshot, findings, policy)
+
     if output is Output.human:
         human_view.render(snapshot, findings, Console())
     elif output is Output.json:
@@ -93,6 +107,23 @@ def check(
         typer.echo(agent_view.render(snapshot, findings))
 
     raise typer.Exit(code=exit_code(findings))
+
+
+def _with_history(
+    snapshot: Snapshot, findings: list[Finding], policy: Policy
+) -> list[Finding]:
+    """Add cross-run findings and record this observation. Failure here never
+    breaks the report."""
+    try:
+        store = History(default_db_path())
+        prior = store.load_prior()
+        now = utcnow()
+        extra = detect(prior, snapshot, policy, now)
+        store.record(snapshot, now)
+    except Exception as exc:  # noqa: BLE001 - history is best-effort
+        _err.print(f"[dim]history unavailable: {exc}[/dim]")
+        return findings
+    return sort_findings(findings + extra)
 
 
 def _load_capture(capture: Path | None) -> RawCapture:
