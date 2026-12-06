@@ -25,6 +25,12 @@ types:
 sec:
     opengrep scan --config .opengrep/rules --error .
 
+# Regenerate the CycloneDX SBOM of runtime dependencies (sbom.json)
+sbom:
+    uv export --no-dev --no-emit-project --format requirements-txt > .sbom.requirements.txt
+    uv run cyclonedx-py requirements .sbom.requirements.txt --pyproject pyproject.toml --mc-type application --of JSON -o sbom.json
+    rm -f .sbom.requirements.txt
+
 # Everything CI runs, in order
 check: lint types test sec
 

@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local state and scratch
+*.db
+.sbom.requirements.txt
+.DS_Store

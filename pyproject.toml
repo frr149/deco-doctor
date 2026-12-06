@@ -8,7 +8,17 @@ authors = [
 ]
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 keywords = ["tp-link", "deco", "mesh", "wifi", "network", "diagnostics", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: System :: Networking :: Monitoring",
+]
 dependencies = [
     "rich>=15.0.0",
     "sqlalchemy>=2.1.10",
