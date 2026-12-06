@@ -3,7 +3,10 @@
 Nothing secret is stored here. The password is resolved at call time, in order:
 1. ``$DECO_PASSWORD``            (direct value)
 2. ``$DECO_PASSWORD_FILE``       (path to a 0600 file)
-3. ``op read $DECO_OP_REF``      (1Password CLI, if installed)
+3. ``op read $DECO_OP_REF``      (1Password CLI, if DECO_OP_REF is set)
+
+``DECO_OP_REF`` has no built-in default on purpose: this tool ships without
+anyone's vault reference. Set it (or DECO_PASSWORD / DECO_PASSWORD_FILE) yourself.
 """
 
 from __future__ import annotations
@@ -31,9 +34,7 @@ class Settings:
             host=os.environ.get("DECO_HOST", "https://192.168.68.1"),
             username=os.environ.get("DECO_USER", "admin"),
             timeout=int(os.environ.get("DECO_TIMEOUT", "45")),
-            op_ref=os.environ.get(
-                "DECO_OP_REF", "op://Vault/Item/field"
-            ),
+            op_ref=os.environ.get("DECO_OP_REF", ""),
         )
 
     def resolve_password(self) -> str:
@@ -44,6 +45,13 @@ class Settings:
         file_path = os.environ.get("DECO_PASSWORD_FILE")
         if file_path and Path(file_path).is_file():
             return Path(file_path).read_text(encoding="utf-8").strip()
+
+        if not self.op_ref:
+            raise PasswordError(
+                "No password available. Set one of: DECO_PASSWORD (direct value), "
+                "DECO_PASSWORD_FILE (path to a file), or DECO_OP_REF "
+                "(a 1Password 'op://Vault/Item/field' reference)."
+            )
 
         try:
             result = subprocess.run(

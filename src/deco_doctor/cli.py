@@ -97,6 +97,10 @@ def check(
         raise typer.Exit(code=3) from exc
     except Exception as exc:  # noqa: BLE001 - surface any router/transport error cleanly
         _err.print(f"[red]error:[/red] could not reach the router: {exc}")
+        _err.print(
+            "[dim]If your Deco is not at the factory gateway, set DECO_HOST, "
+            "e.g. DECO_HOST=https://192.168.1.1[/dim]"
+        )
         raise typer.Exit(code=3) from exc
 
     snapshot = parse_snapshot(raw)
