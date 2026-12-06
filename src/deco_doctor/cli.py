@@ -27,6 +27,7 @@ from .render import agent as agent_view
 from .render import human as human_view
 from .render import json_ as json_view
 from .render._serialize import exit_code
+from .scan import run_scan
 
 
 class Output(enum.StrEnum):
@@ -74,6 +75,13 @@ def check(
             help="Track devices/nodes across runs (new/absent/moved).",
         ),
     ] = True,
+    scan: Annotated[
+        bool,
+        typer.Option(
+            "--scan",
+            help="Active LAN security scan (risky open ports, link latency). Off by default.",
+        ),
+    ] = False,
     _v: Annotated[
         bool,
         typer.Option("--version", callback=_version, is_eager=True, help="Show version."),
@@ -98,6 +106,11 @@ def check(
     # deterministic, and when the user opts out.
     if history and capture is None:
         findings = _with_history(snapshot, findings, policy)
+
+    # Active security scan is opt-in and only makes sense against a live network.
+    if scan and capture is None:
+        _err.print("[dim]active LAN scan (ports + latency)…[/dim]")
+        findings = sort_findings(findings + run_scan(snapshot, policy))
 
     if output is Output.human:
         human_view.render(snapshot, findings, Console())
