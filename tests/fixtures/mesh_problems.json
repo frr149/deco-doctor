@@ -1,0 +1,240 @@
+{
+  "host": "https://192.0.2.1",
+  "captured_at": "2025-01-01T12:00:00+00:00",
+  "device_list": [
+    {
+      "nickname": "Hub",
+      "mac": "AA:00:00:00:00:01",
+      "previous": "",
+      "role": "master",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.1",
+      "connection_type": null,
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "0",
+        "band5": "0"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Kitchen",
+      "mac": "AA:00:00:00:00:02",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.11",
+      "connection_type": [
+        "band2_4",
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "3",
+        "band5": "3"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Office",
+      "mac": "AA:00:00:00:00:03",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.12",
+      "connection_type": [
+        "wired"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "3",
+        "band5": "3"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Attic",
+      "mac": "AA:00:00:00:00:04",
+      "previous": "AA:00:00:00:00:02",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.13",
+      "connection_type": [
+        "band2_4",
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "2",
+        "band5": "2"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Garage",
+      "mac": "AA:00:00:00:00:05",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.1 Build 20250901 Rel. 30000",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.14",
+      "connection_type": [
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "2",
+        "band5": "1"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Studio",
+      "mac": "AA:00:00:00:00:06",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "offline",
+      "group_status": "connected",
+      "device_ip": "192.0.2.15",
+      "connection_type": [
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "0",
+        "band5": "0"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Patio",
+      "mac": "AA:00:00:00:00:07",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.16",
+      "connection_type": [
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "2",
+        "band5": "2"
+      },
+      "oversized_firmware": false
+    },
+    {
+      "nickname": "Patio",
+      "mac": "AA:00:00:00:00:08",
+      "previous": "AA:00:00:00:00:01",
+      "role": "slave",
+      "device_model": "M4R",
+      "hardware_ver": "2.0",
+      "software_ver": "1.8.2 Build 20251027 Rel. 36869",
+      "inet_status": "online",
+      "group_status": "connected",
+      "device_ip": "192.0.2.17",
+      "connection_type": [
+        "band5"
+      ],
+      "signal_strength": null,
+      "signal_level": {
+        "band2_4": "2",
+        "band5": "2"
+      },
+      "oversized_firmware": false
+    }
+  ],
+  "client_list": [
+    {
+      "name": "c2VydmVyLTAx",
+      "ip": "192.0.2.50",
+      "mac": "D4:6E:0E:00:00:10",
+      "wire_type": "wired",
+      "connection_type": "",
+      "online": true,
+      "owner_id": "2",
+      "client_type": "pc",
+      "space_id": "1",
+      "access_host": "1",
+      "up_speed": 0,
+      "down_speed": 0,
+      "remain_time": 0,
+      "client_mesh": true,
+      "enable_priority": false,
+      "interface": "main"
+    },
+    {
+      "name": "QWxpY2UgcGhvbmU=",
+      "ip": "192.0.2.51",
+      "mac": "D4:6E:0E:00:00:11",
+      "wire_type": "wireless",
+      "connection_type": "band5",
+      "online": true,
+      "owner_id": "1",
+      "client_type": "phone",
+      "space_id": "1",
+      "access_host": "1",
+      "up_speed": 0,
+      "down_speed": 0,
+      "remain_time": 0,
+      "client_mesh": true,
+      "enable_priority": false,
+      "interface": "main"
+    },
+    {
+      "name": "c21hcnQtcGx1Zw==",
+      "ip": "192.0.2.52",
+      "mac": "02:00:00:00:00:21",
+      "wire_type": "wireless",
+      "connection_type": "band5",
+      "online": true,
+      "owner_id": "1",
+      "client_type": "iot",
+      "space_id": "1",
+      "access_host": "1",
+      "up_speed": 0,
+      "down_speed": 0,
+      "remain_time": 0,
+      "client_mesh": true,
+      "enable_priority": false,
+      "interface": "main"
+    }
+  ],
+  "status": {
+    "internet_status": "online",
+    "wan_ipv4_addr": "198.51.100.2",
+    "wan_ipv4_gateway": "198.51.100.1",
+    "conn_type": "dhcp",
+    "wifi_2g_enable": true,
+    "wifi_5g_enable": true,
+    "guest_2g_enable": true,
+    "guest_5g_enable": false
+  }
+}

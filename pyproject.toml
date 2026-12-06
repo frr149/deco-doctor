@@ -1,0 +1,55 @@
+[project]
+name = "deco-doctor"
+version = "0.1.0"
+description = "Read-only health & security doctor for TP-Link Deco mesh networks"
+readme = "README.md"
+authors = [
+    { name = "Fernando Rodriguez Romero", email = "f@frr.dev" }
+]
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["tp-link", "deco", "mesh", "wifi", "network", "diagnostics", "cli"]
+dependencies = [
+    "rich>=15.0.0",
+    "tplinkrouterc6u>=5.45.0",
+    "typer>=0.29.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/frr149/deco-doctor"
+Repository = "https://github.com/frr149/deco-doctor"
+
+[project.scripts]
+deco-doctor = "deco_doctor:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "cyclonedx-bom>=4.6.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.11"
+include = ["src", "tests"]
+# The TP-Link client ships no type information; we confine it to collect.py and
+# cast its surface to Any there, so we silence only the missing-stubs noise.
+reportMissingTypeStubs = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
