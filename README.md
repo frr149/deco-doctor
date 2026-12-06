@@ -1,16 +1,30 @@
 # deco-doctor
 
-A read-only health & security **doctor** for TP-Link Deco mesh networks.
+**A read-only command-line health and security checker for TP-Link Deco mesh
+Wi-Fi networks.**
 
-`deco-doctor` talks to a Deco router over its local web API, takes one read-only
-snapshot of the mesh, and reports what is wrong: a weak backhaul, a node that
-dropped off, a device pulled out of its parental-control profile, firmware skew,
-no internet, a wireless chain that could be shortened, and more. One command, one
-report, three views: a pretty human report, JSON for scripts, and a compact
-agent view for LLMs.
+`deco-doctor` is a CLI that diagnoses a TP-Link Deco mesh over its **local web
+API** — no cloud, no TP-Link ID, no phone app. It takes one read-only snapshot
+and tells you what is wrong: weak mesh backhaul, a node that dropped off, a
+device pulled out of its parental-control profile, firmware skew, no internet, a
+wireless chain worth shortening, risky open ports, and more. One command, three
+outputs: a readable human report, JSON for scripts, and a compact agent view for
+LLMs.
 
-It never changes anything on the router. The only active behaviour is an opt-in
-LAN scan (`--scan`), and even that only touches hosts already on your network.
+It never writes to the router. The only active behaviour is an opt-in LAN scan
+(`--scan`), and even that only touches hosts already on your network.
+
+> **In short:** a fast, local, scriptable way to monitor and troubleshoot a
+> TP-Link Deco mesh from the terminal — mesh health, backhaul signal, parental
+> controls, firmware and basic security — without the Deco app or the cloud.
+
+## Supported devices
+
+Developed and tested against the **Deco M4R**. It should work on any TP-Link
+Deco unit that speaks the same local web API (for example the M4, M5, M9 Plus
+and the X-series), subject to the per-model [limitations](#limitations) below —
+the M4R, in particular, does not expose parental-control profiles or its
+security configuration over that API.
 
 ## Install
 

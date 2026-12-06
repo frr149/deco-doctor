@@ -26,8 +26,9 @@ jobs:
       - name: Tests
         run: uv run pytest
 
-      - name: Policy (opengrep)
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash
-          OPENGREP="$(command -v opengrep || find "$HOME" -name opengrep -type f 2>/dev/null | head -1)"
-          "$OPENGREP" scan --config .opengrep/rules --error .
+      # Local dev runs these rules with opengrep (`just sec`). CI runs the same
+      # rule files through semgrep, fetched ephemerally with uvx (pinned) so the
+      # job is self-contained and semgrep is not a project dependency. opengrep
+      # is a semgrep fork; the rule syntax is identical.
+      - name: Policy (no raw SQL, no stringly-typed)
+        run: uvx --from 'semgrep==1.188.0' semgrep scan --config .opengrep/rules --error --metrics off .
